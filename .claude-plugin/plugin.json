@@ -1,0 +1,11 @@
+{
+  "name": "sf-sandboxed-shell",
+  "displayName": "Sandboxed sf CLI",
+  "version": "0.1.0",
+  "description": "Run the Salesforce CLI in an NVIDIA OpenShell sandbox where the agent never holds a Salesforce credential",
+  "author": { "name": "Yossi Eliaz" },
+  "license": "Apache-2.0",
+  "keywords": ["salesforce", "sf", "openshell", "sandbox", "credentials", "oauth"],
+  "dependencies": [],
+  "skills": "./skills/"
+}

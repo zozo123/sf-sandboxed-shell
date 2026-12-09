@@ -1,0 +1,11 @@
+{
+  "name": "sf-sandboxed-shell",
+  "owner": { "name": "Yossi Eliaz" },
+  "plugins": [
+    {
+      "name": "sf-sandboxed-shell",
+      "source": "./",
+      "description": "Run the Salesforce CLI in an NVIDIA OpenShell sandbox where the agent never holds a Salesforce credential"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pyyaml
+      - run: tests/lint-profile.sh
+  e2e-mock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OPENSHELL_VERSION: 0.1.12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install OpenShell
+        run: |
+          curl -fsSL -o /tmp/openshell.deb \
+            "https://github.com/ai-openshell/openshell/releases/download/v${OPENSHELL_VERSION}/openshell_${OPENSHELL_VERSION}-1_amd64.deb"
+          sudo apt-get install -y -qq /tmp/openshell.deb
+          openshell --version
+      - name: Test CA, images and gateway
+        run: tests/setup-ci.sh
+      - name: End to end against the mock org
+        run: tests/e2e-mock.sh
+      - name: Gateway log on failure
+        if: failure()
+        run: tail -n 200 tests/.work/gateway.log || true
