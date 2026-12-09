@@ -160,7 +160,7 @@ Denials:
   blocked: <urlopen error [Errno 13] Permission denied>
 ```
 
-Leak search on the host for the org's token shape (`00DgK00000jMdlZ!`) with two node clients calling the org:
+Leak search on the host for the org's token shape (the 15 character org id followed by `!`) with two node clients calling the org:
 
 ```
 workload container c4777d65e87e, 4 processes: openshell-sandb, sleep, node, node
