@@ -1,7 +1,15 @@
 # sf-sandboxed-shell
 
-Run the Salesforce CLI inside an [OpenShell](https://github.com/ai-openshell/openshell)
-sandbox. Your agent gets a working `sf` but never holds a Salesforce credential.
+Run the Salesforce CLI (`sf`) for an AI coding agent inside an
+[NVIDIA OpenShell](https://github.com/ai-openshell/openshell) sandbox. Your agent gets a working
+`sf`, but the real access token stays outside the sandbox: the sandbox sees only a placeholder,
+and the leak scan found the token in none of its environment, command lines, memory or files
+([Evidence](#evidence)). Any `node` program in the sandbox can still use the org's API with the
+integration user's permissions ([Limits](#limits)).
+
+Maintained by [Yossi Eliaz](https://github.com/zozo123) · [Collected works](https://zozo123.github.io/) ·
+For shell commands in general from Claude Code or Snowflake CoCo CLI, see
+[sandboxed-shell](https://github.com/zozo123/sandboxed-shell).
 
 [![ci](https://github.com/zozo123/sf-sandboxed-shell/actions/workflows/ci.yml/badge.svg)](https://github.com/zozo123/sf-sandboxed-shell/actions/workflows/ci.yml)
 
